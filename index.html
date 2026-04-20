@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>情绪劳动过载 · 自评问卷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(145deg, #f5f3f0 0%, #edeae5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 28px 24px 32px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* 头部 */
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            background: #ffd166;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #1e1e1e;
+            margin-left: 8px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #5e5e5e;
+            line-height: 1.5;
+            border-left: 4px solid #06d6a0;
+            padding-left: 16px;
+            margin-top: 12px;
+            font-weight: 400;
+        }
+
+        .subtitle strong {
+            color: #1e1e1e;
+            font-weight: 600;
+        }
+
+        /* 误区vs真相 */
+        .truth-box {
+            background: #f8f9fa;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 28px;
+            border: 1px solid #e9ecef;
+        }
+
+        .truth-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .truth-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon-bad {
+            background: #fde2e4;
+            color: #d90429;
+            width: 44px;
+            height: 44px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .icon-good {
+            background: #d8f3dc;
+            color: #2d6a4f;
+            width: 44px;
+            height: 44px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .truth-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #2b2d42;
+            line-height: 1.4;
+        }
+
+        .truth-text small {
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+
+        /* 量表区域 */
+        .scale-section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e1e1e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title .badge {
+            background: #118ab2;
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-left: 12px;
+        }
+
+        .question-item {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .q-text {
+            font-size: 17px;
+            font-weight: 500;
+            color: #212529;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .q-text .emoji {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .option input {
+            display: none;
+        }
+
+        .option label {
+            display: block;
+            background: #f1f3f5;
+            border-radius: 40px;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1.5px solid transparent;
+        }
+
+        .option input:checked + label {
+            background: #118ab2;
+            color: white;
+            border-color: #118ab2;
+            box-shadow: 0 6px 12px rgba(17, 138, 178, 0.15);
+            font-weight: 600;
+        }
+
+        /* 评测按钮 */
+        .action-area {
+            margin: 8px 0 24px;
+        }
+
+        .btn-primary {
+            background: #073b4c;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px 24px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(7, 59, 76, 0.2);
+            border: 1px solid #0b525b;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            background: #0b525b;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(7, 59, 76, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 8px rgba(7, 59, 76, 0.2);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #073b4c;
+            border: 2px solid #073b4c;
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f3f5;
+        }
+
+        /* 结果卡片 */
+        .result-card {
+            background: #f8f9fa;
+            border-radius: 28px;
+            padding: 24px 20px;
+            margin-top: 24px;
+            border: 1px solid #dee2e6;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .result-icon {
+            font-size: 40px;
+        }
+
+        .result-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e1e1e;
+        }
+
+        .result-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #343a40;
+            margin-bottom: 20px;
+        }
+
+        .result-tip {
+            background: white;
+            border-radius: 18px;
+            padding: 16px 18px;
+            border-left: 6px solid #06d6a0;
+        }
+
+        .result-tip p {
+            font-size: 15px;
+            color: #2b2d42;
+            margin-bottom: 8px;
+        }
+
+        .result-tip strong {
+            color: #073b4c;
+        }
+
+        .footnote {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #6c757d;
+            text-align: center;
+            border-top: 1px dashed #ced4da;
+            padding-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 提醒信息 */
+        .warning-note {
+            background: #fff3cd;
+            border-radius: 16px;
+            padding: 14px 18px;
+            color: #856404;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #ffeeba;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px 16px 24px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .q-text {
+                font-size: 16px;
+            }
+            .option label {
+                font-size: 13px;
+                padding: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="appCard">
+    <div class="header">
+        <h1>
+            🧠 情绪劳动过载
+            <span>自评</span>
+        </h1>
+        <div class="subtitle">
+            <strong>📋 你的微笑，其实在加班</strong><br>
+            基于中文版情绪劳动量表(C-ELS)和职业倦怠量表(MBI)改编<br>5分钟快速筛查
+        </div>
+    </div>
+
+    <!-- 误区 vs 真相 (浅灰背景 + 红叉绿勾) -->
+    <div class="truth-box">
+        <div class="truth-item">
+            <div class="icon-bad">✕</div>
+            <div class="truth-text">❌ 误区：情绪劳动是“职业素养”，是应该的</div>
+        </div>
+        <div class="truth-item">
+            <div class="icon-good">✓</div>
+            <div class="truth-text">✅ 真相：你的情绪不是公司的免费耗材，微笑也是有成本的</div>
+        </div>
+    </div>
+
+    <!-- 量表主体 -->
+    <div class="scale-section">
+        <div class="section-title">
+            ⚡ 情绪过载信号筛查
+            <span class="badge">最近2周</span>
+        </div>
+
+        <!-- 8道核心题目 (融合C-ELS / MBI / 躯体化维度) -->
+        <div id="questionsContainer"></div>
+
+        <!-- 时间限定提醒 -->
+        <div class="warning-note" style="margin-top: 20px;">
+            ⏱️ 请根据<strong>最近2周内</strong>的实际感受作答。勾选后点击下方按钮。
+        </div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="action-area">
+        <button class="btn-primary" id="submitBtn">查看我的情绪报告 →</button>
+        <button class="btn-secondary" id="resetBtn">重新测评</button>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div id="resultArea" class="hidden"></div>
+
+    <!-- 脚注 + 专业支持提示 -->
+    <div class="footnote">
+        <p>⚠️ 本问卷仅为自评筛查，不能替代专业诊断。<br>如果症状持续超过2周，或已严重影响生活，请寻求精神科医生或心理咨询师帮助。</p>
+        <p style="margin-top: 8px; opacity: 0.8;">💡 专业依据：改编自杨春江等(2019)中国情境情绪劳动量表(C-ELS)及Maslach职业倦怠量表(MBI)情绪耗竭维度。</p>
+    </div>
+</div>
+
+<script>
+    (function(){
+        "use strict";
+
+        // ---------- 基于专业量表的题目设计 ----------
+        // 覆盖维度：
+        // 1. 表面扮演 (C-ELS) → 题1、题2
+        // 2. 深层扮演/情绪失调 → 题3
+        // 3. 情绪耗竭 (MBI-EE) → 题4、题5
+        // 4. 去人格化/麻木 (MBI-DP) → 题6
+        // 5. 躯体化/疲劳 → 题7
+        // 6. 情绪调节失控 → 题8
+        const questions = [
+            {
+                id: 'q1',
+                emoji: '🎭',
+                text: '工作中，我需要假装自己并非真实的情绪（即便内心毫无波澜，也要表现热情/耐心）',
+                dimension: '表面扮演'
+            },
+            {
+                id: 'q2',
+                emoji: '😶',
+                text: '面对客户/同事时，我仅仅在表演对方要求的情绪，而非发自内心',
+                dimension: '表面扮演'
+            },
+            {
+                id: 'q3',
+                emoji: '🔄',
+                text: '下班后我需要很长时间才能从“工作面具”切换回真实的自己',
+                dimension: '情绪切换困难'
+            },
+            {
+                id: 'q4',
+                emoji: '🪫',
+                text: '工作一天后，我感到情绪被彻底耗尽，连说话都觉得累',
+                dimension: '情绪耗竭'
+            },
+            {
+                id: 'q5',
+                emoji: '😴',
+                text: '明明没做什么体力活，却总觉得身体被掏空，休息了也缓不过来',
+                dimension: '躯体疲劳'
+            },
+            {
+                id: 'q6',
+                emoji: '😐',
+                text: '我对工作越来越麻木，对同事/客户也变得冷漠疏离',
+                dimension: '去人格化'
+            },
+            {
+                id: 'q7',
+                emoji: '🤢',
+                text: '一想到上班或面对工作中的沟通，就会感到恶心、头痛或肠胃不适',
+                dimension: '躯体化'
+            },
+            {
+                id: 'q8',
+                emoji: '😤',
+                text: '一点小事就容易烦躁、不耐烦，脾气比平时差很多',
+                dimension: '情绪调节下降'
+            }
+        ];
+
+        // 选项: 0=从不,1=很少,2=有时,3=经常,4=总是
+        const optionLabels = ['从不', '很少', '有时', '经常', '总是'];
+
+        // 渲染题目
+        const container = document.getElementById('questionsContainer');
+        function renderQuestions() {
+            let html = '';
+            questions.forEach((q, index) => {
+                html += `
+                    <div class="question-item" data-qid="${q.id}">
+                        <div class="q-text">
+                            <span class="emoji">${q.emoji}</span> ${index+1}. ${q.text}
+                        </div>
+                        <div class="options" id="options-${q.id}">
+                `;
+                optionLabels.forEach((label, optIndex) => {
+                    html += `
+                        <div class="option">
+                            <input type="radio" name="${q.id}" id="${q.id}-opt${optIndex}" value="${optIndex}">
+                            <label for="${q.id}-opt${optIndex}">${label}</label>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+        renderQuestions();
+
+        // ---------- 测评逻辑 ----------
+        function calculateScore() {
+            let totalScore = 0;
+            let answeredCount = 0;
+            const responses = {};
+
+            questions.forEach(q => {
+                const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+                if (selected) {
+                    const val = parseInt(selected.value, 10);
+                    responses[q.id] = val;
+                    totalScore += val;
+                    answeredCount++;
+                } else {
+                    responses[q.id] = null;
+                }
+            });
+
+            return { totalScore, answeredCount, responses };
+        }
+
+        // 分级评估 + 专业建议 (结合5信号)
+        function getResultLevel(score, answeredCount) {
+            const maxScore = questions.length * 4; // 8*4=32
+            const percentage = (score / maxScore) * 100;
+            
+            // 截断值参考: 结合MBI情绪耗竭维度与韩国KELS风险分层思路
+            if (answeredCount < 5) {
+                return {
+                    level: 'incomplete',
+                    title: '📋 作答不完整',
+                    emoji: '📝',
+                    desc: '请至少回答5道题目，才能获得有意义的参考。',
+                    tip: '尽量如实回答每一题，筛查会更准确。',
+                    color: '#6c757d'
+                };
+            }
+
+            if (percentage < 25) {
+                return {
+                    level: 'low',
+                    title: '🟢 情绪资源充裕',
+                    emoji: '😌',
+                    desc: '目前你的情绪劳动处于低负荷状态。工作面具与真实自我之间保持较好的平衡，情绪耗竭风险较低。',
+                    tip: '继续保持你的情绪调节方式，定期给自己留出“静默缓冲区”。',
+                    color: '#06d6a0'
+                };
+            } else if (percentage < 45) {
+                return {
+                    level: 'moderate',
+                    title: '🟡 轻度情绪透支',
+                    emoji: '😐',
+                    desc: '你的情绪劳动已经开始产生消耗。偶尔感到疲惫、不想说话，但整体仍在可控范围内。',
+                    tip: '试试15分钟“静默缓冲区”，下班后独处片刻再回家；同时留意“微笑主权”练习。',
+                    color: '#ffd166'
+                };
+            } else if (percentage < 65) {
+                return {
+                    level: 'high',
+                    title: '🟠 中度情绪过载',
+                    emoji: '😫',
+                    desc: '你的情绪资源正在被过度提取。情绪耗竭、易怒、躯体不适等信号已较为明显。',
+                    tip: '建议系统性练习：TIP技能(冷水拍脸/缓慢呼吸)、STOP紧急刹车法、结构化情绪降噪。若持续2周无改善，考虑寻求专业帮助。',
+                    color: '#f77f00'
+                };
+            } else {
+                return {
+                    level: 'critical',
+                    title: '🔴 重度情绪过载',
+                    emoji: '🆘',
+                    desc: '你的情绪劳动已严重透支，出现明显的耗竭、麻木及躯体化症状。这不仅仅是“累”，而是大脑化学物质在求救。',
+                    tip: '强烈建议：1) 立即寻求精神科医生或心理咨询师的专业评估；2) 在工作中尝试设置更明确的心理边界；3) 使用抛锚(ACE)技术应对急性情绪。',
+                    color: '#d90429'
+                };
+            }
+        }
+
+        // 展示结果 (加上可视化小条)
+        function displayResult(levelInfo, score, answeredCount, maxScore) {
+            const resultArea = document.getElementById('resultArea');
+            resultArea.classList.remove('hidden');
+            
+            const percentage = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+            
+            let suggestionHtml = '';
+            if (levelInfo.level === 'incomplete') {
+                suggestionHtml = `<p>${levelInfo.tip}</p>`;
+            } else {
+                suggestionHtml = `
+                    <p><strong>📊 你的情绪过载指数：${percentage}%</strong> （得分 ${score}/${maxScore}）</p>
+                    <p style="margin-top: 10px;">💡 ${levelInfo.tip}</p>
+                `;
+            }
+
+            // 如果属于中/重度，额外提示“5个信号”
+            if (levelInfo.level === 'high' || levelInfo.level === 'critical') {
+                suggestionHtml += `
+                    <div style="margin-top: 16px; background: #f8d7da; border-radius: 16px; padding: 12px 16px; color: #721c24;">
+                        <strong>⚠️ 你已触发情绪过载的多个核心信号：</strong><br>
+                        🤕 下班后“笑不动了” · 😠 易怒/脾气差 · 😴 疲惫感无法缓解 · 😐 麻木/失去兴趣 · 🤢 躯体不适<br>
+                        请认真对待这些信号。
+                    </div>
+                `;
+            }
+
+            resultArea.innerHTML = `
+                <div class="result-card" style="border-top: 6px solid ${levelInfo.color};">
+                    <div class="result-header">
+                        <span class="result-icon">${levelInfo.emoji}</span>
+                        <span class="result-title">${levelInfo.title}</span>
+                    </div>
+                    <div class="result-desc">
+                        ${levelInfo.desc}
+                    </div>
+                    <div class="result-tip">
+                        ${suggestionHtml}
+                    </div>
+                    <div style="margin-top: 16px; font-size: 14px; color: #6c757d; display: flex; align-items: center; gap: 12px;">
+                        <span>📌 本结果基于中文版C-ELS及MBI改编，仅用于自我觉察。</span>
+                    </div>
+                </div>
+            `;
+
+            // 平滑滚动到结果
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 提交评测
+        function handleSubmit() {
+            const { totalScore, answeredCount, responses } = calculateScore();
+            const maxScore = questions.length * 4;
+            
+            // 检查是否答题过少
+            if (answeredCount < 5) {
+                const levelInfo = getResultLevel(totalScore, answeredCount);
+                displayResult(levelInfo, totalScore, answeredCount, maxScore);
+                return;
+            }
+
+            const levelInfo = getResultLevel(totalScore, answeredCount);
+            displayResult(levelInfo, totalScore, answeredCount, maxScore);
+        }
+
+        // 重置所有选项 + 隐藏结果
+        function handleReset() {
+            // 清除所有radio选中
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.id);
+                radios.forEach(r => r.checked = false);
+            });
+            
+            // 隐藏结果区
+            const resultArea = document.getElementById('resultArea');
+            resultArea.classList.add('hidden');
+            resultArea.innerHTML = '';
+            
+            // 滚动回顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 绑定事件
+        document.getElementById('submitBtn').addEventListener('click', handleSubmit);
+        document.getElementById('resetBtn').addEventListener('click', handleReset);
+
+        // 附加小细节：任意选项变化时，不自动提交（只保留按钮提交）
+        // 已满足。
+
+        // 可额外显示"必填"状态 —— 已经在计算时处理
+
+        // 初始化时确保结果隐藏
+        document.getElementById('resultArea').classList.add('hidden');
+    })();
+</script>
+
+</body>
+</html>
